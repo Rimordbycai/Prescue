@@ -9,6 +9,14 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/prescue-ui-refine.css">
+  <link rel="stylesheet" href="css/prescue-v43.css">
+  <link rel="stylesheet" href="css/prescue-v43-palette.css">
+  <link rel="stylesheet" href="css/prescue-v43-morph.css?v=1">
+  <link rel="stylesheet" href="css/prescue-v43-compact.css?v=2">
+  <link rel="stylesheet" href="css/prescue-v43-motion.css?v=3">
+  <link rel="stylesheet" href="css/prescue-v43-scroll.css?v=1">
+  <link rel="stylesheet" href="css/prescue-v43-ai.css?v=2">
+  <link rel="stylesheet" href="css/prescue-v43-logonly.css?v=2">
 </head>
 <body>
   <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -41,15 +49,14 @@
       </a>
       <div class="nav-overline">WORKSPACE</div>
       <nav class="side-nav" aria-label="Navigasi utama">
-        <a href="#overview" class="nav-link active" data-nav="overview"><svg class="ico"><use href="#i-home"/></svg>Ringkasan</a>
-        <a href="#monitoring" class="nav-link" data-nav="monitoring"><svg class="ico"><use href="#i-chart"/></svg>Live Monitoring</a>
-        <a href="#testing" class="nav-link" data-nav="testing"><svg class="ico"><use href="#i-flask"/></svg>Pengujian</a>
-        <a href="#features" class="nav-link" data-nav="features">Mode &amp; Daya</a>
-        <a href="#history" class="nav-link" data-nav="history"><svg class="ico"><use href="#i-history"/></svg>Hasil & Riwayat</a>
-        <a href="#integration" class="nav-link" data-nav="integration"><svg class="ico"><use href="#i-settings"/></svg>Integrasi API</a>
+        <a href="#overview" class="nav-link active" data-nav="overview">Ringkasan</a>
+        <a href="#testing" class="nav-link" data-nav="testing">Preset NIBP</a>
+        <a href="#monitoring" class="nav-link" data-nav="monitoring">Monitoring</a>
+        <a href="#results" class="nav-link" data-nav="results">Hasil Pengujian</a>
+        <a href="#history" class="nav-link" data-nav="history">Riwayat</a>
       </nav>
       <div class="side-bottom">
-        <div class="hardware-mini"><span class="hardware-mini-icon"><svg class="ico"><use href="#i-cpu"/></svg></span><div><strong>ESP32 + MPX5050DP</strong><small>Firmware pengujian tahap awal</small></div></div>
+        <div class="hardware-mini"><span class="hardware-mini-icon"><svg class="ico"><use href="#i-cpu"/></svg></span><div><strong>ESP32 + MPX5050DP</strong><small>Firmware V4.3 · analisis log</small></div></div>
         <div class="sidebar-credit">Kelompok 18 · Desain Proyek 2<br>FT Universitas Indonesia · 2026</div>
       </div>
     </aside>
@@ -63,302 +70,145 @@
         <div class="topbar-right">
           <span class="date-chip" id="todayLabel"></span>
           <span class="connection-pill is-demo" id="connectionPill"><span class="status-dot"></span><span id="connectionLabel">Data Rekaman</span></span>
-          <button class="top-settings" id="quickApiSettings" title="Pengaturan koneksi API" aria-label="Pengaturan koneksi API"><svg class="ico"><use href="#i-settings"/></svg></button>
+          <button class="top-settings" id="quickApiSettings" title="Impor log" aria-label="Impor log"><svg class="ico"><use href="#i-settings"/></svg></button>
         </div>
       </header>
-      <main class="content">
-        <section class="section section-overview" id="overview" aria-label="Ringkasan PRESCUE">
-          <div class="hero-banner">
-            <div class="hero-content">
-              <div class="eyebrow light"><span class="eyebrow-line"></span> PORTABLE BLOOD PRESSURE VERIFICATION</div>
-              <h1>PRESCUE</span></h1>
-              <p class="hero-subtitle">Simulator Verifikasi Tekanan Darah Portabel<br class="desktop-break"> Berbiaya Rendah untuk <strong>Kondisi Darurat Bencana</strong></p>
-              <p class="hero-support">Pantau pembacaan sensor, uji kebocoran, dan performa rangkaian pneumatik melalui satu dashboard yang siap terhubung ke ESP32.</p>
-              <div class="hero-actions"><a class="button primary light-primary" href="#monitoring"><svg class="ico"><use href="#i-chart"/></svg> Lihat Monitoring</a><a class="button outline-light" href="#testing">Tahapan Pengujian <svg class="ico"><use href="#i-arrow"/></svg></a></div>
-            </div>
-          </div>
+      <main class="content" id="v43App">
+  <section class="v43-intro" id="overview">
+    <div class="v43-kicker">PRESCUE / NIBP SIMULATOR</div>
+    <div class="v43-intro-row">
+      <div>
+        <h1>Analisis log pengujian</h1>
+        <p>Impor log V4.3, analisis grafik tekanan dan denyut, lalu bandingkan hasil Omron tanpa koneksi langsung ke alat.</p>
+      </div>
+      <div class="v43-head-actions">
+        <span class="v43-chip" id="v43Source">Belum ada data</span>
 
-          <div class="section-heading compact"><div><div class="eyebrow">RINGKASAN SISTEM</div><h2>Kondisi pengujian</h2><p>Nilai mengikuti sumber data yang dipilih; data contoh bukan pembacaan live.</p></div><span class="source-label" id="dataSourceLabel">REKAMAN PENGUJIAN</span></div>
-          <div class="metrics-grid">
-            <article class="metric-card"><div class="metric-top"><span class="metric-ico blue"><svg class="ico"><use href="#i-wave"/></svg></span><span class="metric-label">Tekanan terakhir</span></div><div class="metric-value"><span id="metricPressure">129,648</span><span class="unit">mmHg</span></div><div class="metric-foot" id="metricPressureFoot">Akhir rekaman uji kebocoran</div></article>
-            <article class="metric-card"><div class="metric-top"><span class="metric-ico purple"><svg class="ico"><use href="#i-droplet"/></svg></span><span class="metric-label">Target tekanan</span></div><div class="metric-value"><span id="metricTarget">150</span><span class="unit">mmHg</span></div><div class="metric-foot">Target pada uji G / L</div></article>
-            <article class="metric-card"><div class="metric-top"><span class="metric-ico cyan"><svg class="ico"><use href="#i-clock"/></svg></span><span class="metric-label">Fase terakhir</span></div><div class="metric-value stage-value" id="metricPhase">RECORD</div><div class="metric-foot" id="metricPhaseFoot">Fase perekaman kebocoran</div></article>
-            <article class="metric-card"><div class="metric-top"><span class="metric-ico red"><svg class="ico"><use href="#i-alert"/></svg></span><span class="metric-label">Laju kebocoran</span></div><div class="metric-value danger"><span id="metricLeak">8,5736</span><span class="unit">mmHg/menit</span></div><div class="metric-foot" id="metricLeakFoot">Batas uji ≤ 5 mmHg/menit</div></article>
-          </div>
-          <div class="notice info" id="modeNotice"><svg class="ico"><use href="#i-info"/></svg><div><strong>Menampilkan hasil pengujian terakhir kelompok.</strong><span>Dashboard belum membaca ESP32 secara langsung. Hubungkan endpoint di bagian Integrasi API saat firmware web server tersedia.</span></div></div>
-        </section>
-
-        <section class="section" id="monitoring">
-          <div class="section-heading"><div><div class="eyebrow">TEKANAN & SENSOR</div><h2>Monitoring tekanan</h2><p>Grafik tekanan terhadap waktu, dengan fase pengujian yang dapat dibedakan.</p></div><div class="heading-actions"><button class="button secondary sm" id="replayBtn"><svg class="ico"><use href="#i-play"/></svg> Putar ulang rekaman</button></div></div>
-          <div class="monitor-layout">
-            <div class="panel graph-panel">
-              <div class="panel-heading"><div><h3>Grafik tekanan vs waktu</h3><p id="graphSubtitle">Cuplikan titik hasil pengujian G dan L · bukan live</p></div><div class="legend"><span><i class="leg-fill"></i> FILL</span><span><i class="leg-settle"></i> SETTLE</span><span><i class="leg-record"></i> RECORD</span></div></div>
-              <div class="chart-container"><canvas id="pressureChart" aria-label="Grafik tekanan terhadap waktu" role="img"></canvas><div class="chart-tooltip" id="chartTooltip" hidden></div></div>
-              <div class="chart-bottom"><span><i class="chart-live-dot" id="chartDot"></i><span id="chartStatusLabel">Cuplikan data rekaman</span></span><span id="chartSamplesCount">— titik</span></div>
-            </div>
-            <div class="panel status-panel">
-              <div class="panel-heading"><div><h3>Status subsistem</h3><p>Indikator tersedia jika dikirim oleh API.</p></div><svg class="ico header-symbol"><use href="#i-cpu"/></svg></div>
-              <div class="component-row"><div class="component-name"><span class="component-icon"><svg class="ico"><use href="#i-cpu"/></svg></span>ESP32</div><span class="value-tag neutral" id="statusEsp">Belum live</span></div>
-              <div class="component-row"><div class="component-name"><span class="component-icon"><svg class="ico"><use href="#i-wave"/></svg></span>Sensor MPX5050DP</div><span class="value-tag green" id="statusSensor">Terbaca di log</span></div>
-              <div class="component-row"><div class="component-name"><span class="component-icon"><svg class="ico"><use href="#i-droplet"/></svg></span>Pompa</div><span class="value-tag neutral" id="statusPump">OFF (akhir uji)</span></div>
-              <div class="component-row"><div class="component-name"><span class="component-icon"><svg class="ico"><use href="#i-settings"/></svg></span>Solenoid</div><span class="value-tag neutral" id="statusValve">Tertutup (akhir uji)</span></div>
-              <div class="mini-divider"></div>
-              <h4>Pembacaan sensor</h4><div class="sensor-grid"><div><small>ADC mentah</small><strong id="statusRaw">Belum tersedia</strong></div><div><small>Tegangan sensor</small><strong id="statusVolt">Belum tersedia</strong></div></div>
-              <div class="calibration-note"><strong>Kalibrasi ADC tegangan: sudah dicoba</strong><span>Dua titik tegangan dilaporkan pada tahap awal. Akurasi tekanan terhadap manometer acuan masih memerlukan verifikasi tersendiri.</span></div><div class="status-footnote">Nilai yang tidak tersedia tidak diisi perkiraan. Data sensor lanjutan perlu disediakan ESP32.</div>
-            </div>
-          </div>
-        </section>
-
-        <section class="section" id="testing">
-          <div class="section-heading"><div><div class="eyebrow">METODE PENGUJIAN</div><h2>Alur pengujian prototipe</h2><p>Menunjukkan mode yang sudah dicoba serta tahap lanjutan yang masih perlu diverifikasi.</p></div></div>
-          <div class="tests-grid">
-            <article class="test-card"><div class="test-index">01 <span class="tag blue">SUDAH DIUJI</span></div><div class="test-mark fill-mark">G</div><h3>Pengisian Tekanan</h3><p>Pompa mengisi sistem sampai target tekanan tercapai, lalu pompa dimatikan.</p><div class="test-data"><span>Target 150 mmHg</span><strong>8,781 dtk</strong></div></article>
-            <article class="test-card selected"><div class="test-index">02 <span class="tag red">PERLU PERBAIKAN</span></div><div class="test-mark leak-mark">L</div><h3>Uji Kebocoran</h3><p>FILL → SETTLE → RECORD, lalu perhitungan laju kebocoran berbasis regresi.</p><div class="test-data"><span>Batas ≤ 5 mmHg/menit</span><strong class="red-text">GAGAL</strong></div></article>
-            <article class="test-card"><div class="test-index">03 <span class="tag green">SUDAH DIUJI</span></div><div class="test-mark monitor-mark">S</div><h3>Mode Pantau</h3><p>Memantau pembacaan tekanan dan status sensor lewat Serial Monitor.</p><div class="test-data"><span>Monitor sensor</span><strong>Serial</strong></div></article>
-            <article class="test-card muted"><div class="test-index">04 <span class="tag gray">BELUM ADA HASIL</span></div><div class="test-mark muted-mark">E / F</div><h3>Tahan & Deflasi</h3><p>Mode sudah tersedia sebagai perintah firmware, tetapi hasil pengujiannya belum diberikan.</p><div class="test-data"><span>Pengujian lanjutan</span><strong>Menunggu</strong></div></article>
-          </div>
-
-          <!-- PRESCUE COMMAND PANEL V1: read-only until firmware enables remote control -->
-          <div class="panel pc-controls" id="pcControls">
-            <div class="panel-heading"><div><h3>Perintah Pengujian ESP32</h3><p>Mode Rekaman menyiapkan perintah Serial. Mode Live dapat mengirim perintah hanya jika firmware dan pengaman sudah memberikan izin.</p></div><span class="pc-state" id="pcState">Firmware Serial</span></div>
-            <div class="pc-form">
-              <label for="pcTarget">Target tekanan (mmHg)</label>
-              <input id="pcTarget" type="number" min="20" max="150" step="1" value="150" inputmode="numeric">
-              <button type="button" class="button secondary" id="pcCheck">Cek koneksi API</button>
-            </div>
-            <div class="pc-actions">
-              <button type="button" class="button primary" data-pc-command="G">G · Isi tekanan</button>
-              <button type="button" class="button secondary" data-pc-command="L">L · Uji kebocoran</button>
-              <button type="button" class="button secondary pc-vent" data-pc-command="O">O · Buang tekanan</button>
-            </div>
-
-          <!-- PRESCUE SERIAL COMMAND PANEL V4 -->
-          <div class="pc-serial-preview" aria-live="polite">
-            <div>
-              <span class="pc-preview-label">PERINTAH SERIAL TERPILIH</span>
-              <code id="pcCommandText">—</code>
-            </div>
-            <button type="button" class="button secondary" id="pcCopy">
-              Salin perintah
-            </button>
-          </div>
-
-          <p class="pc-serial-hint">
-            Mode Rekaman: tombol membuat perintah Serial. Mode Live: perintah hanya dikirim setelah pemeriksaan pengaman firmware dan konfirmasi operator.
-          </p>
-
-          <div class="pc-extra">
-            <h4>Perintah tambahan firmware terbaru</h4>
-            <p>Monitoring, preset denyut, dan pengujian lanjutan.</p>
-
-            <div class="pc-extra-grid">
-              <button type="button" data-pc-serial="T">T · Baca tekanan</button>
-              <button type="button" data-pc-serial="S">S · Pantau sensor</button>
-              <button type="button" data-pc-serial="N:1">N:1 · Normal</button>
-              <button type="button" data-pc-serial="N:2">N:2 · Hipertensi</button>
-              <button type="button" data-pc-serial="N:3">N:3 · Hipotensi</button>
-              <button type="button" data-pc-serial="Q:40">Q:40 · Uji denyut</button>
-              <button type="button" data-pc-serial="U">U · Uji otomatis</button>
-            </div>
-          </div>
-
-            <p id="pcFeedback" class="pc-feedback" role="status" aria-live="polite">Pilih tombol untuk menyiapkan perintah Serial. Belum ada komunikasi kontrol langsung dengan ESP32.</p>
-            <p class="pc-warning">Firmware terbaru masih menggunakan Serial Monitor. X menghentikan proses dan menutup katup, bukan membuang tekanan. Firmware memiliki batas darurat 300 mmHg yang wajib ditinjau dan divalidasi sebelum pengujian perangkat. Gunakan rangkaian tanpa pasien.</p>
-          </div>
-          <div class="test-info-grid">
-            <div class="panel test-summary"><div class="panel-heading"><div><h3>Detail uji kebocoran terakhir</h3><p>Data aktual dari output `L:150` yang dibagikan tim.</p></div><span class="result-pill fail" id="resultBadge"><svg class="ico"><use href="#i-alert"/></svg> GAGAL</span></div>
-              <div class="detail-table"><div><span>Tekanan target</span><strong id="detailTarget">150 mmHg</strong></div><div><span>Tekanan tercapai</span><strong>150,044 mmHg</strong></div><div><span>Durasi isi</span><strong>8,781 detik</strong></div><div><span>Masa SETTLE pada rekaman</span><strong>30 detik</strong></div><div><span>Durasi RECORD</span><strong>60 detik</strong></div><div><span>Jumlah sampel yang dilaporkan</span><strong>300</strong></div><div><span>Tekanan awal RECORD</span><strong>139,437 mmHg</strong></div><div><span>Tekanan akhir RECORD</span><strong>129,648 mmHg</strong></div><div><span>Laju kebocoran (regresi)</span><strong class="red-text">8,5736 mmHg/menit</strong></div></div>
-            </div>
-            <div class="panel insight-panel"><div class="panel-heading"><div><h3>Catatan teknis & tindak lanjut</h3><p>Prioritas mengikuti hasil yang benar-benar teramati.</p></div></div>
-              <div class="insight-list"><div class="insight-item"><span class="insight-number">1</span><div><strong>Selidiki sumber penurunan tekanan</strong><p>Selisih tekanan mengindikasikan kebocoran atau perubahan kondisi selama pencatatan; penyebab belum terbukti.</p></div></div><div class="insight-item"><span class="insight-number">2</span><div><strong>Periksa sambungan pneumatik</strong><p>Mulai dari selang dan konektor manset, termasuk pengencang, dengan prosedur aman.</p></div></div><div class="insight-item"><span class="insight-number">3</span><div><strong>Ulangi uji L dengan SETTLE lebih lama</strong><p>Usulan berikutnya: ubah SETTLE menjadi 120 detik, RECORD tetap 60 detik. Jangan menganggap ini hasil yang sudah diuji.</p></div></div><div class="insight-item"><span class="insight-number">4</span><div><strong>Lanjut ke E/F setelah L lolos</strong><p>Mode tahan tekanan dan deflasi belum menjadi bukti keberhasilan pada rekaman ini.</p></div></div></div>
-            </div>
-          </div>
-        </section>
-
-
-
-<!-- PRESCUE FINAL SCHEMATIC FEATURES -->
-<section class="section" id="features">
-  <div class="section-heading">
-    <div>
-      <div class="eyebrow">RANCANGAN SKEMATIK FINAL</div>
-      <h2>Mode Operasi & Daya</h2>
-      <p>Konfigurasi simulator dan pemantauan berdasarkan rancangan 12 November 2026.</p>
+        <label class="v43-btn v43-btn-primary" for="v43LogInput"><svg class="v43-ico" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M5 17v3h14v-3"/></svg> Impor log</label>
+        <input type="file" accept=".txt,.log,.csv,text/plain" id="v43LogInput" class="v43-visually-hidden">
+      </div>
     </div>
-  </div>
+    <div id="v43Notice" class="v43-notice">MODE LOG OFFLINE · Data dianalisis dari file, bukan pembacaan sensor real-time.</div>
+  </section>
 
-  <div class="pf-grid">
-    <article class="panel pf-panel">
-      <div class="pf-heading">
-        <h3>Mode Denyut</h3>
-        <span class="pf-chip">Pratinjau</span>
-      </div>
-      <p class="pf-note">Pilih preset untuk melihat parameter. Belum menjalankan aktuator.</p>
 
-      <div class="pf-presets">
-        <button type="button" data-pf-preset="normal">Normal</button>
-        <button type="button" data-pf-preset="high">Hipertensi</button>
-        <button type="button" data-pf-preset="low">Hipotensi</button>
-        <button type="button" data-pf-preset="custom">Kustom</button>
-      </div>
-
-      <div class="pf-fields">
-        <label>SBP (mmHg)
-          <input id="pfSbp" type="number" min="50" max="200" value="120">
-        </label>
-        <label>DBP (mmHg)
-          <input id="pfDbp" type="number" min="30" max="150" value="80">
-        </label>
-        <label>Nadi (bpm)
-          <input id="pfBpm" type="number" min="30" max="180" value="75">
-        </label>
-      </div>
-
-      <button type="button" class="button primary pf-action" id="pfApply">
-        Tampilkan Konfigurasi
-      </button>
-      <p id="pfPresetResult" class="pf-feedback" aria-live="polite">
-        Normal · 120/80 mmHg · 75 bpm
-      </p>
-    </article>
-
-    <article class="panel pf-panel">
-      <div class="pf-heading">
-        <h3>Tekanan Statis</h3>
-        <span class="pf-chip">Pratinjau</span>
-      </div>
-
-      <p class="pf-note">Mode tekanan konstan untuk rancangan pengujian dan kalibrasi.</p>
-
-      <label class="pf-static-label">
-        Target Tekanan (mmHg)
-        <input id="pfStaticTarget" type="number" min="20" max="150" value="150">
+  <section class="v43-section v43-import-section">
+    <div class="v43-log-import" id="v43DropZone">
+      <label class="v43-log-drop-label" for="v43LogInput">
+        <span class="v43-log-upload-icon">↥</span>
+        <span>
+          <strong>Tarik &amp; lepas file log di sini</strong>
+          <small>Klik untuk memilih .txt / .log / .csv · Maksimal 20 MB</small>
+        </span>
       </label>
-
-      <button type="button" class="button secondary pf-action" id="pfStaticApply">
-        Tampilkan Target
-      </button>
-
-      <p class="pf-feedback" id="pfStaticResult" aria-live="polite">
-        Target awal: 150 mmHg
-      </p>
-
-      <div class="pf-note pf-separator">
-        Pengaturan ini tidak mengirim perintah ke ESP32.
+      <div class="v43-log-file">
+        FILE AKTIF
+        <strong id="v43FileName">Belum ada file</strong>
       </div>
-    </article>
-
-    <article class="panel pf-panel">
-      <div class="pf-heading">
-        <h3>Monitoring Baterai</h3>
-        <span class="pf-chip">API</span>
-      </div>
-
-      <div class="pf-reading">
-        <span>Tegangan baterai</span>
-        <strong id="pfBattery">Belum tersedia</strong>
-      </div>
-
-      <div class="pf-reading">
-        <span>Tegangan Vs sensor</span>
-        <strong id="pfSensorSupply">Belum tersedia</strong>
-      </div>
-
-      <div class="pf-reading">
-        <span>Status baterai</span>
-        <strong id="pfBatteryState">Belum tersedia</strong>
-      </div>
-
-      <p class="pf-note">
-        Rencana peringatan: 10,8 V.
-        Rencana penguncian aktuator: 9,9 V.
-        Proteksi wajib diterapkan di hardware/firmware.
-      </p>
-    </article>
-
-    <article class="panel pf-panel">
-      <div class="pf-heading">
-        <h3>Diagnostik & Pengaman</h3>
-        <span class="pf-chip">API</span>
-      </div>
-
-      <div class="pf-reading">
-        <span>Sensor tekanan</span>
-        <strong id="pfSensorState">Belum tersedia</strong>
-      </div>
-
-      <div class="pf-reading">
-        <span>Pengaman firmware</span>
-        <strong id="pfSafetyState">Belum tersedia</strong>
-      </div>
-
-      <div class="pf-reading">
-        <span>Kalibrasi K</span>
-        <strong id="pfCalibration">Belum tersedia</strong>
-      </div>
-
-      <p class="pf-note">
-        Tombol STOP fisik dan prosedur pelepasan tekanan
-        merupakan bagian rancangan hardware, bukan kontrol web.
-      </p>
-    </article>
-  </div>
-
-  <div class="panel pf-oled">
-    <div>
-      <h3>Pratinjau Panel OLED</h3>
-      <p class="pf-note">Representasi antarmuka yang direncanakan, bukan layar ESP32 nyata.</p>
     </div>
-    <div class="pf-screen">
-      <div class="pf-screen-top">
-        <span>PRESCUE · NIBP SIM</span>
-        <span id="pfOledBattery">--.- V</span>
-      </div>
-      <div id="pfOledMode">MODE DENYUT</div>
-      <strong id="pfOledMain">120 / 80</strong>
-      <span id="pfOledSub">NADI 75 BPM</span>
-      <small id="pfOledStatus">PRATINJAU · TIDAK MENGAKTIFKAN POMPA</small>
+
+    <div class="v43-log-overview">
+      <div><small>Total run</small><strong id="v43LogCount">0</strong></div>
+      <div><small>Run bersampel</small><strong id="v43LogFinished">0</strong></div>
+      <div><small>Hasil Omron</small><strong id="v43LogOmron">0</strong></div>
+      <div><small>Total sampel</small><strong id="v43LogSamples">0</strong></div>
     </div>
-  </div>
-</section>
 
-<section class="section" id="history">
-          <div class="section-heading"><div><div class="eyebrow">DATA & EVALUASI</div><h2>Hasil dan riwayat pengujian</h2><p>Daftar hasil uji yang tersedia; tidak dibuatkan hasil pengujian fiktif.</p></div><button class="button secondary sm" id="exportCsvBtn"><svg class="ico"><use href="#i-download"/></svg> Ekspor CSV</button></div>
-          <div class="history-layout"><div class="panel history-panel"><div class="panel-heading"><div><h3>Riwayat uji</h3><p>Awalnya berisi satu rekaman yang diberikan kelompok.</p></div><span class="tiny-pill" id="historyCount">1 rekaman</span></div><div class="table-scroll"><table class="data-table"><thead><tr><th>Pengujian</th><th>Target</th><th>Fase</th><th>Durasi RECORD</th><th>Hasil</th></tr></thead><tbody id="historyTbody"></tbody></table></div></div>
-          <div class="panel log-panel"><div class="panel-heading"><div><h3>Cuplikan data sensor</h3><p>Sampel terpilih dari log, bukan keseluruhan 300 titik.</p></div><span class="tiny-pill" id="logPointCount">— titik</span></div><div class="table-scroll log-scroll"><table class="data-table"><thead><tr><th>Fase</th><th>Waktu (s)</th><th>Tekanan (mmHg)</th></tr></thead><tbody id="samplesTbody"></tbody></table></div></div></div>
-        </section>
+    <div class="v43-log-coverage">
+      <div>
+        <strong id="v43LogCoverageText">Belum ada data</strong>
+        <span id="v43LogCoveragePct">0%</span>
+      </div>
+      <div class="v43-log-progress">
+        <i id="v43LogCoverageBar"></i>
+      </div>
+      <small>Cakupan hasil Omron, bukan skor akurasi alat.</small>
+    </div>
+  </section>
 
-        <section class="section" id="integration">
-          <div class="section-heading"><div><div class="eyebrow">SIAP DISAMBUNGKAN</div><h2>Integrasi ESP32 Web Server</h2><p>Dashboard mendukung pembacaan data ESP32 melalui Wi-Fi dan HTTP API.</p></div></div>
-          <div class="integration-grid"><div class="panel connect-panel"><div class="panel-heading"><div><h3>Pengaturan sumber data</h3><p>Atur koneksi ESP32 untuk mengaktifkan pemantauan langsung.</p></div><span class="small-icon-circle"><svg class="ico"><use href="#i-link"/></svg></span></div>
-              <div class="mode-switch" role="group" aria-label="Mode sumber data"><button id="modeDemoBtn" class="mode-button selected" type="button">Data Rekaman</button><button id="modeLiveBtn" class="mode-button" type="button">Live ESP32 API</button></div>
-              <form id="apiForm" autocomplete="off"><label for="apiBaseUrl">Base URL ESP32</label><input type="url" id="apiBaseUrl" value="http://192.168.4.1" placeholder="http://192.168.4.1" spellcheck="false"><div class="field-help">Gunakan URL ESP32 saat Wi-Fi terkoneksi, atau URL proxy untuk pengembangan.</div><label for="apiStatusPath">Endpoint status</label><input id="apiStatusPath" value="/api/status" placeholder="/api/status" spellcheck="false"><label for="apiSamplesPath">Endpoint sampel grafik (opsional)</label><input id="apiSamplesPath" value="/api/samples" placeholder="/api/samples" spellcheck="false"><div class="form-actions"><button class="button primary" type="submit" id="saveApiBtn">Simpan pengaturan</button><button type="button" class="button secondary" id="testApiBtn"><svg class="ico"><use href="#i-refresh"/></svg> Tes koneksi</button></div><p class="form-feedback" id="apiFeedback" role="status"></p></form>
-            </div>
-            <div class="panel contract-panel"><div class="panel-heading"><div><h3>Kontrak API yang disarankan</h3><p>Nama field bisa dipetakan di <code>js/api.js</code>.</p></div></div><div class="endpoint-line"><span class="method get">GET</span><code id="endpointPreview">/api/status</code><span>Status terakhir</span></div><div class="endpoint-line"><span class="method get">GET</span><code>/api/samples</code><span>Array data grafik</span></div><div class="code-caption">Contoh respons <code>/api/status</code></div><pre class="code-example"><code>{
-  "pressure_mmHg": 129.648,
-  "target_mmHg": 150,
-  "phase": "RECORD",
-  "test_mode": "L",
-  "pump_on": false,
-  "valve_open": false,
-  "sensor_ok": true,
-  "leak_rate_mmHg_min": 8.5736,
-  "test_result": "GAGAL"
-}</code></pre><div class="notice small"><svg class="ico"><use href="#i-info"/></svg><div>Firmware Wi-Fi menyediakan endpoint monitoring tekanan dan sampel pengujian. Mode Live dapat digunakan setelah firmware berhasil diunggah dan koneksi ESP32 terverifikasi. Kontrol fisik tetap terkunci demi keselamatan.</div></div></div></div>
-        </section>
-        <footer class="footer"><div><strong>PRESCUE</strong> Prototype NIBP Simulator · Kelompok 18</div><div>Monitoring berbasis data · UI dasar v0.1</div></footer>
-      </main>
+  <section id="testing" class="v43-section">
+    <div class="v43-section-heading"><div><div class="v43-eyebrow">01 / PENGUJIAN</div><h2>Filter preset pengujian</h2></div><span class="v43-muted">Klik preset untuk memilih rekaman</span></div>
+    <div class="v43-panel v43-presets">
+      <div class="v43-preset-grid" role="group" aria-label="Pilih preset">
+        <button type="button" class="v43-preset is-selected" data-preset="120/80"><strong>120/80</strong><small>Normal · N:1</small></button>
+        <button type="button" class="v43-preset" data-preset="150/100"><strong>150/100</strong><small>Tinggi · N:2</small></button>
+        <button type="button" class="v43-preset" data-preset="90/60"><strong>90/60</strong><small>Rendah · N:3</small></button>
+      </div>
+      <div class="v43-preset-footer">
+        <div class="v43-meta">
+          <span>Mode</span>
+          <strong>Analisis log offline</strong>
+          <small>Tidak terhubung ke ESP32</small>
+        </div>
+        <div class="v43-meta">
+          <span>Run terpilih</span>
+          <strong id="v43PresetRun">Belum ada log</strong>
+          <small>Pilih run lain melalui riwayat</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="v43-section" id="monitoring">
+    <div class="v43-section-heading"><div><div class="v43-eyebrow">02 / DATA SENSOR</div><h2>Grafik rekaman tekanan</h2></div><span class="v43-chip v43-chip-subtle" id="v43RunLabel">Belum ada run</span></div>
+    <div class="v43-metrics">
+      <div class="v43-metric"><span>Tekanan sensor</span><strong><span id="v43Pressure">—</span><small>mmHg</small></strong><p id="v43PressureFoot">Belum ada pembacaan</p></div>
+      <div class="v43-metric"><span>Preset SYS/DIA</span><strong id="v43Target">—</strong><p>Target, bukan tekanan terukur</p></div>
+      <div class="v43-metric"><span>Denyut target</span><strong><span id="v43Hr">—</span><small>BPM</small></strong><p id="v43PulseCount">— denyut tercatat</p></div>
+      <div class="v43-metric"><span>Status pengujian</span><strong class="v43-metric-phase" id="v43Phase">—</strong><p id="v43Duration">Belum ada pengujian</p></div>
+    </div>
+    <div class="v43-graph-grid">
+      <div class="v43-panel v43-plot-card">
+        <div class="v43-card-head"><div><h3>Tekanan terhadap waktu</h3><p>Gelombang sensor dari file log, bukan angka perkiraan Omron</p></div><span id="v43SamplesLabel" class="v43-muted">0 sampel</span></div>
+        <div class="v43-canvas-wrap"><canvas id="v43PressureChart" aria-label="Grafik tekanan sensor" role="img"></canvas></div>
+      </div>
+      <div class="v43-panel v43-plot-card">
+        <div class="v43-card-head"><div><h3>Amplitudo denyut</h3><p>Amplitudo terukur per denyut (A)</p></div><span id="v43AmpLabel" class="v43-muted">0 denyut</span></div>
+        <div class="v43-canvas-wrap"><canvas id="v43AmpChart" aria-label="Grafik amplitudo denyut" role="img"></canvas></div>
+      </div>
+    </div>
+    <div class="v43-inline-info" id="v43Diagnostics">Laju kempis: — · Amplitudo maksimum: — · Status pompa/katup: tidak tersedia sebagai telemetri andal di log V4.3</div>
+  </section>
+
+  <section class="v43-section" id="results">
+    <div class="v43-section-heading"><div><div class="v43-eyebrow">03 / EVALUASI</div><h2>Hasil pengujian</h2></div><span id="v43EvalBadge" class="v43-chip v43-chip-subtle">Belum ada data Omron</span></div>
+    <div class="v43-result-grid">
+      <div class="v43-panel v43-result-summary">
+        <div class="v43-card-head"><div><h3>Perbandingan hasil</h3><p>Jangan samakan HITUNG ESP dengan hasil layar tensimeter.</p></div></div>
+        <div class="v43-compare-row"><span>Preset (SYS / DIA)</span><strong id="v43ComparePreset">—</strong></div>
+        <div class="v43-compare-row"><span>HITUNG ESP · eksperimental</span><strong id="v43EspResult">—</strong></div>
+        <div class="v43-compare-row"><span>Hasil layar Omron</span><strong id="v43OmronResult">—</strong></div>
+        <div class="v43-compare-row v43-compare-accent"><span>Selisih Omron − preset</span><strong id="v43ErrorResult">—</strong></div>
+        <div class="v43-small-foot" id="v43ResultFoot">Selisih hanya dihitung jika hasil Omron tersedia.</div>
+      </div>
+      <div class="v43-panel v43-result-entry">
+        <h3>Catat hasil Omron</h3><p>Masukkan angka dari layar tensimeter. Tidak diambil otomatis dari ESP32.</p>
+        <form id="v43OmronForm" autocomplete="off">
+          <div class="v43-field-grid"><label>SYS (mmHg)<input id="v43OmronSys" inputmode="numeric" type="number" min="0" max="300" placeholder="—"></label>
+          <label>DIA (mmHg)<input id="v43OmronDia" inputmode="numeric" type="number" min="0" max="300" placeholder="—"></label>
+          <label>Nadi (BPM)<input id="v43OmronBpm" inputmode="numeric" type="number" min="20" max="220" placeholder="Opsional"></label></div>
+          <button type="submit" class="v43-btn v43-btn-secondary" id="v43SaveOmron">Simpan ke sesi browser</button>
+        </form>
+        <div class="v43-small-foot" id="v43SaveMessage">Data manual disimpan lokal di browser ini; ekspor CSV untuk arsip.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="v43-section" id="history">
+    <div class="v43-section-heading"><div><div class="v43-eyebrow">04 / REKAP</div><h2>Riwayat pengujian</h2></div><button type="button" class="v43-btn v43-btn-secondary" id="v43Export">Ekspor CSV</button></div>
+    <div class="v43-summary-cards"><div><small>Run tercatat</small><strong id="v43TotalRuns">0</strong></div><div><small>Hasil Omron tersedia</small><strong id="v43RunsWithOmron">0</strong></div><div><small>Run perlu dilengkapi</small><strong id="v43MissingOmron">0</strong></div></div>
+    <div class="v43-panel v43-table-wrap"><table class="v43-table"><thead><tr><th>Run</th><th>Preset</th><th>Omron</th><th>Selisih SYS / DIA</th><th>Status</th></tr></thead><tbody id="v43HistoryBody"><tr><td colspan="5">Belum ada data.</td></tr></tbody></table></div>
+    <div class="v43-panel v43-stat-table" id="v43Statistics"><h3>Ringkasan per preset</h3><p>Rata-rata galat dan SD sampel dihitung dari run yang punya hasil Omron.</p><div class="v43-table-wrap"><table class="v43-table"><thead><tr><th>Preset</th><th>Run (n)</th><th>Rata-rata galat SYS / DIA</th><th>SD SYS / DIA</th></tr></thead><tbody id="v43StatsBody"><tr><td colspan="4">Belum ada hasil Omron.</td></tr></tbody></table></div></div>
+  </section>
+  <footer class="v43-footer">PRESCUE · Kelompok 18 · Desain Proyek 2 · Prototipe bench, bukan alat medis tersertifikasi</footer>
+</main>
+
     </div>
   </div>
   <div class="toast" role="status" id="toast" hidden></div>
-  <script src="js/config.js"></script>
-  <script src="js/demo-data.js"></script>
-  <script src="js/api.js"></script>
-  <script src="js/chart.js"></script>
-  <script src="js/app.js"></script>
-  <script src="js/controls.js"></script>
-   <script src="js/prescue-usb-v2.js"></script>
-   <script src="js/prescue-unified-ui.js"></script>
-  <script src="js/prescue-features.js"></script>
+  <script src="js/prescue-v43.js"></script>
+  <script src="js/prescue-v43-motion.js?v=3"></script>
+  <script src="js/prescue-v43-scroll.js?v=1"></script>
+  <script src="js/prescue-v43-ai.js?v=2"></script>
 </body>
 </html>

@@ -1,0 +1,188 @@
+/* PRESCUE V4.3 — MORPH MOTION EFFECTS */
+/* UI ONLY — tidak mengubah firmware atau kontrol alat */
+
+:root {
+  --m-wine: #56061d;
+  --m-rose: #c58f91;
+  --m-cream: #e2d8cb;
+  --m-blue: #507593;
+  --m-navy: #022e4a;
+}
+
+/* 1. ANIMATED GRADIENT HEADER */
+#v43App .v43-intro {
+  background: linear-gradient(
+    115deg,
+    #390716,
+    var(--m-wine),
+    #812b48,
+    var(--m-wine),
+    #390716
+  ) !important;
+  background-size: 250% 250% !important;
+  animation: morphGradient 13s ease-in-out infinite alternate;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* 2. LIQUID MORPHING BLOB */
+#v43App .v43-intro::before {
+  content: "";
+  position: absolute;
+  width: 520px;
+  height: 350px;
+  right: -100px;
+  top: -150px;
+  border-radius: 45% 55% 60% 40%;
+  background: radial-gradient(
+    circle,
+    rgba(197,143,145,.35),
+    rgba(226,216,203,.10) 60%,
+    transparent 75%
+  );
+  filter: blur(12px);
+  pointer-events: none;
+  z-index: -1;
+  animation: liquidMorph 11s ease-in-out infinite alternate;
+}
+
+#v43App .v43-intro::after {
+  animation: orbitMorph 16s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes morphGradient {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+@keyframes liquidMorph {
+  0% {
+    border-radius: 45% 55% 60% 40%;
+    transform: translate3d(0,0,0) rotate(-15deg) scale(1);
+  }
+  50% {
+    border-radius: 65% 35% 42% 58%;
+    transform: translate3d(-65px,30px,0) rotate(10deg) scale(1.13);
+  }
+  100% {
+    border-radius: 36% 64% 65% 35%;
+    transform: translate3d(15px,65px,0) rotate(28deg) scale(.95);
+  }
+}
+
+@keyframes orbitMorph {
+  0% { transform: translate3d(0,0,0) scale(1); }
+  100% { transform: translate3d(35px,-25px,0) scale(1.15); }
+}
+
+/* 3. SOFT FLOATING CARDS */
+#v43App .v43-panel,
+#v43App .v43-metric {
+  transition:
+    transform .35s cubic-bezier(.2,.8,.2,1),
+    box-shadow .35s ease,
+    border-color .35s ease !important;
+}
+
+@media (hover:hover) {
+  #v43App .v43-panel:hover,
+  #v43App .v43-metric:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(2,46,74,.10) !important;
+    border-color: rgba(80,117,147,.30);
+  }
+}
+
+/* 4. PRESET MORPH SELECTION */
+#v43App .v43-preset {
+  transition:
+    background .4s ease,
+    transform .3s ease,
+    border-radius .4s ease,
+    box-shadow .4s ease,
+    border-color .3s ease !important;
+}
+
+#v43App .v43-preset.is-selected {
+  border-radius: 19px !important;
+  animation: presetGlow 4s ease-in-out infinite;
+}
+
+@media (hover:hover) {
+  #v43App .v43-preset:not(.is-selected):hover {
+    transform: translateY(-3px) scale(1.01);
+    border-radius: 18px;
+  }
+}
+
+@keyframes presetGlow {
+  0%,100% {
+    box-shadow: 0 0 0 0 rgba(197,143,145,.10);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(197,143,145,.16);
+  }
+}
+
+/* 5. BUTTON MICRO INTERACTIONS */
+#v43App .v43-btn:not(:disabled) {
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease,
+    background .25s ease !important;
+}
+
+@media (hover:hover) {
+  #v43App .v43-btn:not(:disabled):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(86,6,29,.15);
+  }
+}
+
+#v43App .v43-btn:not(:disabled):active {
+  transform: scale(.97);
+}
+
+/* 6. SIDEBAR SMOOTH MOTION */
+.sidebar .nav-link {
+  transition:
+    background .3s ease,
+    color .3s ease,
+    transform .3s ease,
+    border-radius .3s ease !important;
+}
+
+@media (hover:hover) {
+  .sidebar .nav-link:hover {
+    transform: translateX(4px);
+    border-radius: 15px;
+  }
+}
+
+.sidebar .nav-link.active {
+  border-radius: 15px;
+}
+
+/* 7. ACCESSIBILITY + MOBILE */
+@media (prefers-reduced-motion: reduce) {
+  #v43App .v43-intro,
+  #v43App .v43-intro::before,
+  #v43App .v43-intro::after,
+  #v43App .v43-preset.is-selected {
+    animation: none !important;
+  }
+
+  #v43App *,
+  .sidebar .nav-link {
+    transition: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  #v43App .v43-intro::before {
+    width: 300px;
+    height: 240px;
+    filter: blur(18px);
+  }
+}

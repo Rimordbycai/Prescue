@@ -1,0 +1,135 @@
+
+#v43App .v43-import-section{
+  margin-top:16px!important;
+}
+#v43App .v43-log-import{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:16px 18px;
+  background:#fffdfb;
+  border:1px dashed #90a5b5;
+  border-radius:14px;
+  transition:background .3s,border .3s;
+}
+#v43App .v43-log-import.is-dragging{
+  background:#eaf1f5;
+  border-color:#507593;
+}
+#v43App .v43-log-drop-label{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex:1;
+  cursor:pointer;
+  color:#022e4a;
+}
+#v43App .v43-log-drop-label strong{
+  display:block;
+  font-size:12px;
+}
+#v43App .v43-log-drop-label small{
+  display:block;
+  color:#718190;
+  font-size:10px;
+  line-height:1.6;
+  margin-top:4px;
+}
+#v43App .v43-log-upload-icon{
+  display:grid;
+  place-items:center;
+  width:40px;
+  height:40px;
+  flex:none;
+  background:#f3e4e8;
+  color:#56061d;
+  border-radius:10px;
+  font-size:24px;
+}
+#v43App .v43-log-file{
+  max-width:32%;
+  text-align:right;
+  color:#8596a0;
+  font-size:9px;
+  overflow-wrap:anywhere;
+}
+#v43App .v43-log-file strong{
+  display:block;
+  color:#022e4a;
+  font-size:11px;
+  margin-top:5px;
+}
+#v43App .v43-log-overview{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;
+  margin-top:10px;
+}
+#v43App .v43-log-overview>div{
+  background:#fffdfb;
+  border:1px solid #e9e1da;
+  border-radius:12px;
+  padding:13px 15px;
+}
+#v43App .v43-log-overview small{
+  display:block;
+  color:#718391;
+  font-size:10px;
+}
+#v43App .v43-log-overview strong{
+  display:block;
+  color:#022e4a;
+  font-size:21px;
+  margin-top:5px;
+  font-variant-numeric:tabular-nums;
+}
+#v43App .v43-log-coverage{
+  margin-top:10px;
+  padding:12px 15px;
+  background:#f2f0ed;
+  border-radius:11px;
+}
+#v43App .v43-log-coverage>div:first-child{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  color:#022e4a;
+  font-size:11px;
+}
+#v43App .v43-log-coverage span{
+  font-weight:800;
+  color:#56061d;
+}
+#v43App .v43-log-progress{
+  height:5px;
+  background:#e0d7d0;
+  border-radius:9px;
+  overflow:hidden;
+  margin:9px 0 6px;
+}
+#v43App .v43-log-progress i{
+  display:block;
+  height:100%;
+  width:0;
+  border-radius:9px;
+  background:linear-gradient(90deg,#56061d,#c58f91);
+  transition:width .65s ease;
+}
+#v43App .v43-log-coverage small{
+  color:#74808b;
+  font-size:10px;
+}
+@media(max-width:850px){
+  #v43App .v43-log-overview{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  #v43App .v43-log-import{
+    flex-direction:column;
+    align-items:stretch;
+  }
+  #v43App .v43-log-file{
+    text-align:left;
+    max-width:100%;
+  }
+}

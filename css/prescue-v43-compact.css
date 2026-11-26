@@ -1,0 +1,247 @@
+/* PRESCUE V4.3 — COMPACT DESKTOP UI */
+/* UI ONLY. Keep existing palette and morph animations. */
+
+#v43App {
+  max-width: 1440px;
+  font-size: 12px;
+}
+
+/* HERO */
+#v43App .v43-intro {
+  padding: 20px 24px !important;
+  border-radius: 16px;
+}
+
+#v43App .v43-intro h1 {
+  font-size: clamp(25px, 2.1vw, 30px) !important;
+  line-height: 1.16;
+  letter-spacing: -.035em;
+}
+
+#v43App .v43-intro p {
+  font-size: 11.5px !important;
+  line-height: 1.55;
+  margin-top: 7px;
+}
+
+#v43App .v43-kicker {
+  font-size: 9px;
+  margin-bottom: 7px;
+}
+
+#v43App .v43-intro-row {
+  gap: 16px;
+}
+
+#v43App .v43-notice {
+  margin-top: 13px !important;
+  padding: 9px 12px !important;
+  font-size: 10.5px !important;
+  line-height: 1.5;
+}
+
+/* SECTION SPACING */
+#v43App .v43-section {
+  margin-top: 20px !important;
+}
+
+#v43App .v43-section-heading {
+  margin-bottom: 10px;
+}
+
+#v43App h2 {
+  font-size: 18px !important;
+  line-height: 1.25;
+}
+
+#v43App h3 {
+  font-size: 13px !important;
+}
+
+#v43App .v43-eyebrow {
+  font-size: 9px;
+  margin-bottom: 3px;
+}
+
+/* PRESET BUTTONS */
+#v43App .v43-presets {
+  padding: 14px 16px !important;
+}
+
+#v43App .v43-preset-grid {
+  gap: 10px;
+}
+
+#v43App .v43-preset {
+  min-height: 72px !important;
+  padding: 12px 14px !important;
+  border-radius: 11px;
+}
+
+#v43App .v43-preset.is-selected {
+  padding: 11px 13px !important;
+}
+
+#v43App .v43-preset strong {
+  font-size: 22px !important;
+  line-height: 1.15;
+}
+
+#v43App .v43-preset small {
+  font-size: 10px !important;
+  margin-top: 4px;
+}
+
+#v43App .v43-preset-footer {
+  padding-top: 11px;
+  margin-top: 11px;
+  gap: 12px;
+}
+
+#v43App .v43-meta span,
+#v43App .v43-meta small {
+  font-size: 10px;
+}
+
+#v43App .v43-meta strong {
+  font-size: 12px;
+}
+
+/* MONITORING CARDS */
+#v43App .v43-metrics {
+  gap: 10px !important;
+  margin-bottom: 12px;
+}
+
+#v43App .v43-metric {
+  min-height: 100px !important;
+  padding: 13px 15px !important;
+  border-radius: 13px;
+}
+
+#v43App .v43-metric > span {
+  font-size: 10.5px !important;
+}
+
+#v43App .v43-metric > strong {
+  font-size: 24px !important;
+  line-height: 1.18 !important;
+  margin-top: 8px !important;
+  letter-spacing: -.03em;
+}
+
+#v43App .v43-metric > strong small {
+  font-size: 10px !important;
+}
+
+#v43App .v43-metric > strong.v43-metric-phase {
+  font-size: 15px !important;
+  line-height: 1.4 !important;
+}
+
+#v43App .v43-metric p {
+  font-size: 9.5px !important;
+  margin-top: 6px !important;
+  line-height: 1.35;
+}
+
+/* CHARTS */
+#v43App .v43-graph-grid {
+  gap: 11px;
+}
+
+#v43App .v43-panel {
+  border-radius: 13px;
+}
+
+#v43App .v43-plot-card {
+  padding: 14px 16px !important;
+}
+
+#v43App .v43-card-head {
+  margin-bottom: 9px;
+}
+
+#v43App .v43-card-head h3 {
+  font-size: 13px !important;
+}
+
+#v43App .v43-card-head p {
+  font-size: 10px !important;
+}
+
+#v43App .v43-canvas-wrap {
+  height: 230px !important;
+  border-radius: 9px;
+}
+
+/* RESULTS AND HISTORY */
+#v43App .v43-result-summary,
+#v43App .v43-result-entry {
+  padding: 15px 17px !important;
+}
+
+#v43App .v43-compare-row {
+  min-height: 39px;
+}
+
+#v43App .v43-compare-row > strong {
+  font-size: 13px !important;
+}
+
+#v43App .v43-summary-cards > div {
+  padding: 12px 14px !important;
+}
+
+#v43App .v43-summary-cards strong {
+  font-size: 21px !important;
+}
+
+#v43App .v43-btn {
+  min-height: 35px !important;
+  padding: 8px 12px !important;
+  font-size: 11px !important;
+}
+
+/* KEEP GOOD MOBILE READABILITY */
+@media (max-width: 780px) {
+  #v43App .v43-intro {
+    padding: 18px !important;
+  }
+
+  #v43App .v43-intro-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #v43App .v43-metrics {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+  }
+
+  #v43App .v43-metric {
+    min-height: 104px !important;
+  }
+
+  #v43App .v43-canvas-wrap {
+    height: 220px !important;
+  }
+}
+
+@media (max-width: 520px) {
+  #v43App .v43-preset {
+    min-height: 66px !important;
+    padding: 10px 8px !important;
+  }
+
+  #v43App .v43-preset.is-selected {
+    padding: 9px 7px !important;
+  }
+
+  #v43App .v43-preset strong {
+    font-size: 18px !important;
+  }
+
+  #v43App .v43-metric > strong {
+    font-size: 21px !important;
+  }
+}

@@ -1,0 +1,32 @@
+/* PRESCUE V4.3 — SCROLL REVEAL */
+/* UI ONLY */
+
+#v43App .v43-scroll-pending {
+  transition:
+    opacity 900ms cubic-bezier(.22,1,.36,1),
+    transform 900ms cubic-bezier(.22,1,.36,1),
+    filter 900ms ease !important;
+
+  transition-delay: var(--v43-reveal-delay, 0ms) !important;
+}
+
+#v43App .v43-scroll-pending:not(.v43-scroll-visible) {
+  opacity: 0 !important;
+  transform: translate3d(0,28px,0) scale(.985) !important;
+  filter: blur(3px) !important;
+}
+
+#v43App .v43-scroll-pending.v43-scroll-visible {
+  opacity: 1 !important;
+  transform: translate3d(0,0,0) scale(1) !important;
+  filter: blur(0) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #v43App .v43-scroll-pending {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+}
