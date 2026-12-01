@@ -14,3 +14,5 @@ prescue_backup/
 .env
 .env.*
 wifi_settings.h
+/tests
+\docs
